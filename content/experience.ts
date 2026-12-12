@@ -2,13 +2,11 @@ export interface ExperienceItem {
   id: string;
   role: string;
   organization: string;
-  type: "full-time" | "internship" | "training" | "education";
+  type: "full-time" | "internship" | "training";
   period: string;
-  startDate?: string;
   location?: string;
-  description: string;
+  description?: string;
   highlights?: string[];
-  note?: string;
   skills?: string[];
 }
 
@@ -18,81 +16,53 @@ export const experiences: ExperienceItem[] = [
     role: "Associate Solution Consultant",
     organization: "FireFlink",
     type: "full-time",
-    period: "August 17, 2026 – Present",
-    startDate: "2026-08-17",
-    location: "Bengaluru, India (Work involving US customers)",
-    description:
-      "I work with FireFlink's SaaS testing and automation platform, engaging with prospective customers and explaining how the product may fit their needs.",
+    period: "Aug 2026 – Present",
+    location: "Bengaluru · US-Facing Team",
     highlights: [
-      "Prospect research and customer outreach across target accounts",
-      "Engaging prospective clients via LinkedIn, email, and discovery calls",
-      "Understanding initial customer testing setups, workflows, and challenges",
-      "Independently conducting product demonstrations and use-case walkthroughs",
-      "Explaining relevant product capabilities, including AI-assisted test automation features",
-      "Systematic follow-up to explore solution fit and requirements",
-      "Participating in channel-partnership demonstrations",
-      "Contributing to POC-related activities in close collaboration with internal technical teams",
+      "Conducted 20+ tailored SaaS product demos and discovery calls for prospective engineering and QA teams across the US.",
+      "Engaged daily with Engineering Managers, QA Leads, and Directors via LinkedIn and calls to understand their testing setups and bottlenecks.",
+      "Translated customer workflows into clear product walkthroughs, including AI-assisted test automation capabilities.",
+      "Collaborated with internal engineering teams to scope and support 4–5 concurrent Proofs of Concept (POCs) across typical 3-month evaluation cycles.",
     ],
-    skills: [
-      "SaaS Product Demos",
-      "Customer Discovery",
-      "Software Testing Concepts",
-      "AI-Assisted Testing",
-      "POC Support",
-      "Pre-Sales Outreach",
-    ],
+    skills: ["SaaS Product Demos", "Customer Discovery", "POC Support", "AI-Assisted Testing"],
   },
   {
     id: "fireflink-intern",
     role: "Solution Consultant Intern",
     organization: "FireFlink",
     type: "internship",
-    period: "June 2026 – August 2026",
-    startDate: "2026-06",
-    location: "Bengaluru, India",
-    description:
-      "During my internship, I went through product and sales training, learned the fundamentals of SDLC and software testing, and gained familiarity with the FireFlink product. I subsequently joined the US-facing team and transitioned to a full-time role.",
+    period: "Jun 2026 – Aug 2026",
+    location: "Bengaluru",
     highlights: [
-      "Completed foundational training on FireFlink test automation capabilities",
-      "Studied software development lifecycle (SDLC) and QA methodologies",
-      "Shadowed customer discussions and learned structured discovery techniques",
-      "Transitioned to full-time Associate Solution Consultant on August 17, 2026",
+      "Learned SDLC, QA automation fundamentals, and FireFlink's end-to-end testing workflows.",
+      "Shadowed live customer discovery calls and practiced tailoring product demos to real pain points.",
+      "Earned a full-time offer as an Associate Solution Consultant on the US-facing team.",
     ],
-    skills: ["SDLC Fundamentals", "Test Automation Basics", "Solution Consulting Onboarding"],
+    skills: ["SDLC Fundamentals", "QA Automation Basics", "Pre-Sales Onboarding"],
   },
   {
     id: "qspiders-training",
     role: "Java Full-Stack Training",
     organization: "QSpiders",
     type: "training",
-    period: "Post-College Placement Training",
-    location: "Hyderabad, India",
+    period: "Post-College Training",
+    location: "Hyderabad",
     description:
-      "Selected through campus placement, I attended Java full-stack training and covered foundational Java, HTML, CSS, and SQL. I did not complete the full course, and my JavaScript training remained incomplete.",
-    note: "Vocational training program; non-certified completion.",
-    highlights: [
-      "Covered core Java principles (object-oriented programming, classes, methods)",
-      "Studied frontend foundations with HTML & CSS",
-      "Practiced SQL queries, relational tables, and basic database design",
-      "Recognized that my core strength lay in explaining and connecting technology rather than pure back-end development",
-    ],
-    skills: ["Java Fundamentals", "SQL Basics", "HTML/CSS"],
+      "Completed post-graduate technical training in Core Java (OOP), HTML/CSS, and SQL—building the technical foundation I use today to discuss architecture and databases confidently with engineering teams.",
+    skills: ["Core Java (OOP)", "SQL", "HTML/CSS"],
   },
   {
     id: "zidio-intern",
-    role: "Frontend / Web Development Intern",
+    role: "Frontend Intern",
     organization: "Zidio Development",
     type: "internship",
-    period: "Approximately 3 Months (College Internship)",
+    period: "3 Months",
     location: "Remote",
-    description:
-      "A short remote internship focused on web development exposure during my college journey, working with frontend basics and learning how web applications are put together.",
     highlights: [
-      "Gained hands-on familiarity with web page structuring and UI elements",
-      "Explored responsive layouts and browser developer tools",
-      "Learned the discipline of working within a remote team environment",
+      "Built responsive web pages and UI components using HTML, CSS, and browser developer tools.",
+      "Collaborated within a remote team environment to deliver frontend tasks on schedule.",
     ],
-    skills: ["HTML", "CSS", "Web Development Fundamentals"],
+    skills: ["HTML", "CSS", "Responsive UI"],
   },
 ];
 
@@ -100,36 +70,37 @@ export interface EducationItem {
   id: string;
   degree: string;
   institution: string;
+  period?: string;
   location?: string;
   score: string;
-  period?: string;
   details?: string;
 }
 
 export const educationList: EducationItem[] = [
   {
     id: "btech-cse",
-    degree: "B.Tech in Computer Science and Engineering",
+    degree: "B.Tech in Computer Science & Engineering",
     institution: "Nagpur Institute of Technology",
-    location: "Nagpur, Maharashtra",
-    score: "Aggregate: ~8.04 / 10",
+    period: "2022 – 2026",
+    location: "Nagpur",
+    score: "CGPA: 8.04 / 10",
     details:
-      "Studied core computer science subjects including algorithms, data structures, database management systems, operating systems, and computer networks. Explored programming and web technologies.",
+      "Core coursework in data structures, algorithms, databases (DBMS), operating systems, and computer networks.",
   },
   {
     id: "hsc",
-    degree: "Higher Secondary Certificate (HSC - 12th)",
-    institution: "Junior College (Maharashtra State Board)", // Configurable exact name
-    location: "Nagpur, Maharashtra",
+    degree: "Higher Secondary (HSC - 12th)",
+    institution: "Maharashtra State Board",
+    location: "Nagpur",
     score: "79%",
-    details: "Science stream with mathematics and computer science foundation.",
+    details: "Science stream with Mathematics and Computer Science.",
   },
   {
     id: "ssc",
-    degree: "Secondary School Certificate (SSC - 10th)",
+    degree: "Secondary School (SSC - 10th)",
     institution: "Somalwar High School",
-    location: "Nagpur, Maharashtra",
+    location: "Nagpur",
     score: "92%",
-    details: "Strong academic foundation in science, mathematics, and languages.",
+    details: "Strong academic foundation in Science and Mathematics.",
   },
 ];

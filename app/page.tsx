@@ -1,12 +1,12 @@
 import React from "react";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { ImpactSnapshot } from "@/components/ImpactSnapshot";
 import { AboutSection } from "@/components/AboutSection";
+import { HowIWorkSection } from "@/components/HowIWorkSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
-import { HowIThinkSection } from "@/components/HowIThinkSection";
 import { CaseStudiesSection } from "@/components/CaseStudiesSection";
-import { QuestionsSection } from "@/components/QuestionsSection";
-import { IdeasSection } from "@/components/IdeasSection";
+import { NotesSection } from "@/components/NotesSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
@@ -17,12 +17,12 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
+        <ImpactSnapshot />
         <AboutSection />
+        <HowIWorkSection />
         <ExperienceSection />
-        <HowIThinkSection />
         <CaseStudiesSection />
-        <QuestionsSection />
-        <IdeasSection />
+        <NotesSection />
         <SkillsSection />
         <ContactSection />
       </main>

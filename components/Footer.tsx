@@ -22,7 +22,7 @@ export function Footer() {
                 Rushikesh Joshi
               </p>
               <p className="text-xs text-brand-textMuted dark:text-brand-textMuted text-light-textMuted">
-                Understand the problem. Connect the dots. Deliver value.
+                Associate Solution Consultant · FireFlink
               </p>
             </div>
           </div>
@@ -54,15 +54,15 @@ export function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brand-textMuted dark:text-brand-textMuted text-light-textMuted">
           <p>
-            © {new Date().getFullYear()} Rushikesh Joshi. Built with Next.js, TypeScript &amp; Tailwind CSS.
+            © {new Date().getFullYear()} Rushikesh Joshi.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <a href={`mailto:${siteConfig.email}`} className="hover:text-brand-accent transition-colors flex items-center gap-1">
               <Mail className="w-3 h-3" />
               <span>{siteConfig.email}</span>
             </a>
             <span>·</span>
-            <span>Bengaluru, India</span>
+            <span>Bengaluru, India · Open to Relocation (Hyderabad / Pune)</span>
           </div>
         </div>
       </div>

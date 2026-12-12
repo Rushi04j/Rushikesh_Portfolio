@@ -26,11 +26,11 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-28 border-t border-brand-border/60 dark:border-brand-border/60 border-light-border/80"
+      className="py-20 sm:py-24 border-t border-brand-border/60 dark:border-brand-border/60 border-light-border/80 bg-brand-surface/25 dark:bg-brand-surface/25 bg-light-surfaceElevated/40"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-4 mb-14">
+        <div className="text-center max-w-2xl mx-auto space-y-4 mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-border dark:border-brand-border border-light-border bg-brand-surface dark:bg-brand-surface bg-white text-xs font-semibold uppercase tracking-wider text-brand-accent dark:text-brand-accent text-light-accent">
             <MessageSquare className="w-3.5 h-3.5" />
             <span>Get In Touch</span>
@@ -41,21 +41,22 @@ export function ContactSection() {
           </h2>
 
           <p className="text-base sm:text-lg text-brand-textSecondary dark:text-brand-textSecondary text-light-textSecondary leading-relaxed">
-            I&apos;m always open to discussing solution engineering, SaaS test automation, customer challenges, or exchanging ideas. The simplest way to reach me is directly via email or LinkedIn.
+            Looking for an enthusiastic Solution Consultant or Pre-Sales Associate? Or just want to
+            chat about SaaS and product demos? Drop me a message.
           </p>
         </div>
 
         {/* Primary Contact Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Card 1: Direct Email */}
-          <div className="p-7 sm:p-8 rounded-2xl border border-brand-border dark:border-brand-border border-light-border bg-brand-surface/90 dark:bg-brand-surface/90 bg-white shadow-xl dark:shadow-card-dark flex flex-col justify-between space-y-6">
+          <div className="p-7 sm:p-8 rounded-2xl border border-brand-border dark:border-brand-border border-light-border bg-brand-surface/90 dark:bg-brand-surface/90 bg-white shadow-sm flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent">
-                  <Mail className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-xl bg-brand-accent/10 border border-brand-accent/30 flex items-center justify-center text-brand-accent">
+                  <Mail className="w-5 h-5" />
                 </div>
                 <span className="text-xs font-mono font-semibold uppercase px-2.5 py-1 rounded-full bg-brand-surfaceElevated dark:bg-brand-surfaceElevated bg-light-surfaceElevated text-brand-textMuted dark:text-brand-textMuted text-light-textMuted border border-brand-border/60">
-                  Direct Inbox
+                  Direct Email
                 </span>
               </div>
 
@@ -63,8 +64,8 @@ export function ContactSection() {
                 <h3 className="text-xl font-bold text-brand-textPrimary dark:text-brand-textPrimary text-light-textPrimary">
                   Email
                 </h3>
-                <p className="text-xs sm:text-sm text-brand-textSecondary dark:text-brand-textSecondary text-light-textSecondary mt-1">
-                  Drop me a note directly. I read every email and reply promptly.
+                <p className="text-sm text-brand-textSecondary dark:text-brand-textSecondary text-light-textSecondary mt-1">
+                  Send me a note directly—I read every email and reply quickly.
                 </p>
               </div>
 
@@ -79,7 +80,7 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-[#10131A] font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg active:scale-95"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-[#10131A] font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95"
                 aria-label="Copy email address"
               >
                 {copied ? (
@@ -106,14 +107,14 @@ export function ContactSection() {
           </div>
 
           {/* Card 2: LinkedIn Profile */}
-          <div className="p-7 sm:p-8 rounded-2xl border border-brand-border dark:border-brand-border border-light-border bg-brand-surface/90 dark:bg-brand-surface/90 bg-white shadow-xl dark:shadow-card-dark flex flex-col justify-between space-y-6">
+          <div className="p-7 sm:p-8 rounded-2xl border border-brand-border dark:border-brand-border border-light-border bg-brand-surface/90 dark:bg-brand-surface/90 bg-white shadow-sm flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-xl bg-[#0A66C2]/15 border border-[#0A66C2]/30 flex items-center justify-center text-[#0A66C2]">
-                  <Linkedin className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-xl bg-[#0A66C2]/15 border border-[#0A66C2]/30 flex items-center justify-center text-[#0A66C2]">
+                  <Linkedin className="w-5 h-5" />
                 </div>
                 <span className="text-xs font-mono font-semibold uppercase px-2.5 py-1 rounded-full bg-brand-surfaceElevated dark:bg-brand-surfaceElevated bg-light-surfaceElevated text-brand-textMuted dark:text-brand-textMuted text-light-textMuted border border-brand-border/60">
-                  Professional Network
+                  LinkedIn
                 </span>
               </div>
 
@@ -121,8 +122,8 @@ export function ContactSection() {
                 <h3 className="text-xl font-bold text-brand-textPrimary dark:text-brand-textPrimary text-light-textPrimary">
                   LinkedIn
                 </h3>
-                <p className="text-xs sm:text-sm text-brand-textSecondary dark:text-brand-textSecondary text-light-textSecondary mt-1">
-                  Connect with me, view my background, or send a direct message.
+                <p className="text-sm text-brand-textSecondary dark:text-brand-textSecondary text-light-textSecondary mt-1">
+                  Connect with me or send a quick message on LinkedIn.
                 </p>
               </div>
 
@@ -138,7 +139,7 @@ export function ContactSection() {
                 href={siteConfig.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0A66C2] hover:bg-[#084e96] text-white font-bold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg active:scale-95"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0A66C2] hover:bg-[#084e96] text-white font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95"
               >
                 <span>Connect on LinkedIn</span>
                 <ExternalLink className="w-4 h-4" />
@@ -147,37 +148,31 @@ export function ContactSection() {
           </div>
         </div>
 
-        {/* Secondary Details & Philosophy Footer */}
-        <div className="mt-10 p-6 rounded-2xl border border-brand-border/60 dark:border-brand-border/60 border-light-border/80 bg-brand-surface/40 dark:bg-brand-surface/40 bg-white/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-textSecondary dark:text-brand-textSecondary text-light-textSecondary">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+        {/* Location & GitHub Bar */}
+        <div className="mt-8 p-5 rounded-2xl border border-brand-border/60 dark:border-brand-border/60 border-light-border/80 bg-brand-surface/50 dark:bg-brand-surface/50 bg-white/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-brand-textSecondary dark:text-brand-textSecondary text-light-textSecondary">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
             <div className="flex items-center gap-1.5">
               <Building2 className="w-4 h-4 text-brand-accent" />
               <span>Associate Solution Consultant at FireFlink</span>
             </div>
-            <span className="hidden sm:inline text-brand-border">•</span>
-            <div className="flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-brand-accent" />
-              <span>Bengaluru, India (From Nagpur)</span>
+            <span className="hidden sm:inline text-brand-border">·</span>
+            <div className="flex items-center gap-1.5 font-medium text-brand-textPrimary dark:text-brand-textPrimary text-light-textPrimary">
+              <MapPin className="w-4 h-4 text-brand-accent shrink-0" />
+              <span>Bengaluru, India · Open to Relocation (Hyderabad / Pune)</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            {siteConfig.githubUrl && (
-              <a
-                href={siteConfig.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-brand-textMuted hover:text-brand-accent transition-colors font-medium"
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span>GitHub</span>
-              </a>
-            )}
-            <span className="text-brand-border">•</span>
-            <span className="italic text-brand-textMuted dark:text-brand-textMuted text-light-textMuted">
-              &ldquo;Understand → Connect → Deliver&rdquo;
-            </span>
-          </div>
+          {siteConfig.githubUrl && (
+            <a
+              href={siteConfig.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-brand-textMuted hover:text-brand-accent transition-colors font-medium shrink-0"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>GitHub</span>
+            </a>
+          )}
         </div>
       </div>
     </section>

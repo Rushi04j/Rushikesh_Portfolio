@@ -56,7 +56,7 @@ export function Navbar() {
               Rushikesh Joshi
             </span>
             <span className="text-xs text-brand-textMuted dark:text-brand-textMuted text-light-textMuted hidden sm:inline">
-              Solution Consulting & Tech
+              Solution Consulting
             </span>
           </div>
         </Link>
