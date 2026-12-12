@@ -1,43 +1,125 @@
-import React from "react";
+"use client";
 
-const impactStats = [
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+
+interface StatConfig {
+  id: string;
+  target: number;
+  suffix?: string;
+  rangePrefix?: string;
+  finalDisplay: string;
+  label: string;
+  description: string;
+}
+
+const impactStats: StatConfig[] = [
   {
-    value: "20+",
+    id: "demos",
+    target: 20,
+    suffix: "+",
+    finalDisplay: "20+",
     label: "Product Demos Delivered",
     description: "Leading tailored walkthroughs for US engineering & QA teams",
   },
   {
-    value: "4–5",
+    id: "pocs",
+    target: 5,
+    rangePrefix: "4–",
+    finalDisplay: "4–5",
     label: "Active POCs Supported",
     description: "Guiding prospects from initial discovery to technical evaluation",
   },
   {
-    value: "1,000+",
+    id: "leaders",
+    target: 1000,
+    suffix: "+",
+    finalDisplay: "1,000+",
     label: "Tech Leaders Connected",
     description: "Daily outreach and discovery conversations with Engineering Managers & QA Leads",
   },
 ];
 
+function AnimatedStatValue({
+  stat,
+  shouldAnimate,
+}: {
+  stat: StatConfig;
+  shouldAnimate: boolean;
+}) {
+  const [display, setDisplay] = useState(stat.finalDisplay);
+  const hasAnimatedRef = useRef(false);
+
+  useEffect(() => {
+    if (!shouldAnimate || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      setDisplay(stat.finalDisplay);
+      return;
+    }
+
+    const duration = 1100;
+    const startTime = performance.now();
+    let frameId = 0;
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Smooth cubic ease-out
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const currentVal = Math.round(eased * stat.target);
+
+      if (progress < 1) {
+        if (stat.rangePrefix) {
+          setDisplay(`${Math.max(1, Math.min(4, currentVal))}–${Math.max(1, currentVal)}`);
+        } else {
+          setDisplay(`${currentVal.toLocaleString("en-US")}${stat.suffix ?? ""}`);
+        }
+        frameId = requestAnimationFrame(tick);
+      } else {
+        setDisplay(stat.finalDisplay);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [shouldAnimate, stat]);
+
+  return <span>{display}</span>;
+}
+
 export function ImpactSnapshot() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.35 });
+
   return (
-    <section
-      aria-label="Impact Snapshot"
-      className="pb-16 sm:pb-20"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-brand-border/60 dark:divide-brand-border/60 divide-light-border rounded-2xl border border-brand-border/80 dark:border-brand-border/80 border-light-border bg-brand-surface/70 dark:bg-brand-surface/70 bg-white shadow-sm">
-          {impactStats.map((stat) => (
-            <div key={stat.label} className="p-6 sm:p-7 space-y-1.5">
-              <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-accent font-mono">
-                {stat.value}
+    <section aria-label="Impact Snapshot" className="pb-16 sm:pb-20">
+      <div ref={containerRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          {impactStats.map((stat, idx) => (
+            <motion.div
+              key={stat.id}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.35, delay: idx * 0.08, ease: "easeOut" }}
+              className="group p-6 sm:p-7 rounded-2xl border border-light-border dark:border-brand-border/80 bg-white dark:bg-brand-surface/75 shadow-card-light dark:shadow-card-dark hover:border-light-accent/60 dark:hover:border-brand-accent/60 hover:shadow-card-light-hover dark:hover:shadow-card-dark-hover hover:-translate-y-1 transition-all duration-300"
+            >
+              <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-light-accent dark:text-brand-accent font-mono">
+                <AnimatedStatValue stat={stat} shouldAnimate={isInView} />
               </div>
-              <div className="text-sm sm:text-base font-semibold text-brand-textPrimary dark:text-brand-textPrimary text-light-textPrimary">
+              <div className="mt-2 text-base font-bold text-light-textPrimary dark:text-brand-textPrimary">
                 {stat.label}
               </div>
-              <p className="text-xs sm:text-sm text-brand-textSecondary dark:text-brand-textSecondary text-light-textSecondary leading-relaxed">
+              <p className="mt-1 text-sm text-light-textSecondary dark:text-brand-textSecondary leading-relaxed">
                 {stat.description}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

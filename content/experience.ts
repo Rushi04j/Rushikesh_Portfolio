@@ -48,7 +48,7 @@ export const experiences: ExperienceItem[] = [
     period: "Post-College Training",
     location: "Hyderabad",
     description:
-      "Completed post-graduate technical training in Core Java (OOP), HTML/CSS, and SQL—building the technical foundation I use today to discuss architecture and databases confidently with engineering teams.",
+      "Completed post-graduate technical training in Core Java (OOP), HTML/CSS, and SQL. This built the technical foundation I use today to discuss architecture and databases confidently with engineering teams.",
     skills: ["Core Java (OOP)", "SQL", "HTML/CSS"],
   },
   {
@@ -89,7 +89,7 @@ export const educationList: EducationItem[] = [
   },
   {
     id: "hsc",
-    degree: "Higher Secondary (HSC - 12th)",
+    degree: "Higher Secondary (HSC, 12th)",
     institution: "Maharashtra State Board",
     location: "Nagpur",
     score: "79%",
@@ -97,7 +97,7 @@ export const educationList: EducationItem[] = [
   },
   {
     id: "ssc",
-    degree: "Secondary School (SSC - 10th)",
+    degree: "Secondary School (SSC, 10th)",
     institution: "Somalwar High School",
     location: "Nagpur",
     score: "92%",

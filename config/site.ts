@@ -31,7 +31,7 @@ export const siteConfig: SiteConfig = {
   siteUrl: "https://rushikeshjoshi.dev",
   seoTitle: "Rushikesh Joshi | Associate Solution Consultant",
   seoDescription:
-    "Portfolio of Rushikesh Joshi — Associate Solution Consultant at FireFlink. Listening to engineering teams, running SaaS product demos, and helping solve software testing bottlenecks.",
+    "Portfolio of Rushikesh Joshi, Associate Solution Consultant at FireFlink. Listening to engineering teams, running SaaS product demos, and helping solve software testing bottlenecks.",
   navItems: [
     { label: "About", href: "#about" },
     { label: "How I Work", href: "#how-i-work" },
