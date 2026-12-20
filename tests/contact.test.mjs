@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { siteConfig } from "../config/site.ts";
 
 describe("Contact Information & Site Configuration", () => {
-  test("Email is strictly rj751054@gmail.com", () => {
-    assert.strictEqual(siteConfig.email, "rj751054@gmail.com");
-    assert.notStrictEqual(siteConfig.email, "rushi04j@gmail.com");
+  test("Email is strictly rushi04j@gmail.com", () => {
+    assert.strictEqual(siteConfig.email, "rushi04j@gmail.com");
+    assert.notStrictEqual(siteConfig.email, "rj751054@gmail.com");
   });
 
   test("LinkedIn profile URL is correctly configured", () => {

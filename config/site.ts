@@ -21,7 +21,7 @@ export const siteConfig: SiteConfig = {
   role: "Associate Solution Consultant",
   company: "FireFlink",
   location: "Bengaluru, India · Open to Relocation (Hyderabad / Pune)",
-  email: "rj751054@gmail.com",
+  email: "rushi04j@gmail.com",
   avatarUrl: "/images/rushikesh-joshi.jpg",
   // Configure real URLs here when available. When empty, buttons/links stay safely hidden.
   linkedinUrl: "https://www.linkedin.com/in/rushikesh-joshi2004/",

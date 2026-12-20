@@ -92,7 +92,7 @@ Open `config/site.ts`:
 ```typescript
 export const siteConfig = {
   name: "Rushikesh Joshi",
-  email: "rj751054@gmail.com",
+  email: "rushi04j@gmail.com",
   // Configure real URLs below when ready. Empty strings keep buttons safely hidden:
   linkedinUrl: "https://www.linkedin.com/in/your-profile",
   resumeUrl: "/resume.pdf", // or an external Google Drive / Dropbox link
@@ -116,7 +116,7 @@ Edit `content/ideas.ts` to add new articles or notes. The reading modal will aut
 
 The contact section in `components/ContactSection.tsx` is kept simple, direct, and distraction-free:
 
-- **Direct Email:** Prominently displays `rj751054@gmail.com` with a one-click copy button (with immediate "Email Copied!" visual feedback) and a direct `mailto:` link.
+- **Direct Email:** Prominently displays `rushi04j@gmail.com` with a one-click copy button (with immediate "Email Copied!" visual feedback) and a direct `mailto:` link.
 - **LinkedIn Profile:** Direct one-click link to [https://www.linkedin.com/in/rushikesh-joshi2004/](https://www.linkedin.com/in/rushikesh-joshi2004/) to connect or send a message.
 - **Zero Third-Party API Hassle:** No external transactional email provider, secret API keys, or serverless function dependencies required. Visitors can reach out directly where they already work.
 
